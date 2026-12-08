@@ -615,33 +615,6 @@ CREATE VIEW basemap.poi_render AS
 
 
 --
-CREATE VIEW basemap.running_track_lanes AS
- WITH tracks AS (
-         SELECT land.area_id,
-            public.st_transform(land.geom, 2100) AS geom_m
-           FROM basemap.land
-          WHERE ((land.leisure = 'track'::text) AND (((land.tags ->> 'sport'::text) = 'running'::text) OR ((land.tags ->> 'sport'::text) = 'athletics'::text)))
-        ), lanes AS (
-         SELECT t.area_id,
-            lane_no.lane_no,
-            public.st_buffer(t.geom_m, ((- ((lane_no.lane_no)::numeric * 1.22)))::double precision, 'join=round'::text) AS lane_polygon
-           FROM (tracks t
-             CROSS JOIN generate_series(1, 8) lane_no(lane_no))
-        ), parts AS (
-         SELECT lanes.area_id,
-            lanes.lane_no,
-            (public.st_dump(lanes.lane_polygon)).geom AS geom
-           FROM lanes
-          WHERE (NOT public.st_isempty(lanes.lane_polygon))
-        )
- SELECT parts.area_id,
-    parts.lane_no,
-    public.st_transform(public.st_exteriorring(parts.geom), 4326) AS geom
-   FROM parts
-  WHERE (public.geometrytype(parts.geom) = 'POLYGON'::text);
-
-
---
 CREATE MATERIALIZED VIEW basemap.sidewalk_surfaces AS
  WITH source AS (
          SELECT t.way_id,

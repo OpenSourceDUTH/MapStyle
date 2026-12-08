@@ -148,6 +148,23 @@ From a second shell on `login01`, check `/style/map-style` for the
 Fetch `/sprite/sprites.json`, `/font/Noto%20Sans%20Regular/768-1023`, and
 `/places/16/37206/24588` from the same origin. The style uses standard MVT.
 
+### Campus running track
+
+On an existing database, run `database/schema/009-running-tracks.sql` as the
+schema owner before deploying the updated Martin config. For the
+Kavala campus track, enter a local lane specification using its OSM area ID.
+Eight lanes is a provisional rendering value. Update it after checking the
+site. The override survives OSM refreshes.
+
+```sql
+INSERT INTO map.running_track_overrides (area_id, lane_count, note)
+VALUES (1446489073, 8, 'Kavala campus track; estimated lane count')
+ON CONFLICT (area_id) DO NOTHING;
+```
+
+Restart Martin to publish the `land` properties used by the 2D style and
+expose `running_track_lanes`. Check both sources at tile `18/148825/98352`.
+
 For the Maps API gateway, compile a 2D style with `MAPSTYLE_MARTIN_URL=''` to
 use root-relative Martin paths. The gateway rewrites these to
 `/api/v1/maps/...` and requires a token with the `maps` feature. Set

@@ -35,5 +35,6 @@ SET LOCAL client_min_messages = warning;
 \ir schema/007-place-tiles.sql
 \ir import/sync-places.sql
 \ir schema/008-grants.sql
+\ir schema/009-running-tracks.sql
 
 COMMIT;

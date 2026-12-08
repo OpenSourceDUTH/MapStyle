@@ -66,6 +66,12 @@ postgres:
       table: land
       geometry_column: geom
       srid: 4326
+      properties:
+        area_id: int8
+        landuse: text
+        natural: text
+        leisure: text
+        surface: text
     named_road_surfaces:
       schema: basemap
       table: named_road_surfaces
@@ -95,7 +101,11 @@ postgres:
       schema: basemap
       table: running_track_lanes
       geometry_column: geom
+      geometry_type: LINESTRING
       srid: 4326
+      properties:
+        area_id: int8
+        lane_no: int4
     sidewalk_surfaces:
       schema: basemap
       table: sidewalk_surfaces
