@@ -14,6 +14,7 @@ const vectorSources = [
     'waterways',
     'coastline',
     'running_track_lanes',
+    'pitch_markings',
     'bleacher_rows',
     'transportation',
     'transportation_areas',

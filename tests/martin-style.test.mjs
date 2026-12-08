@@ -28,3 +28,14 @@ test('the 2D style supports same-origin and prefixed Martin routes', () => {
     assert.equal(createStyle().sources.places.url, '/places');
     assert.equal(createStyle('2d', {martinUrl: '/martin/'}).sources.places.url, '/martin/places');
 });
+
+test('pitch markings use the Martin source and draw over the pitch fill', () => {
+    const style = createStyle('2d');
+    const index = style.layers.findIndex(layer => layer.id === 'sports-pitch-markings');
+    const fill = style.layers.findIndex(layer => layer.id === 'sports-pitch-base');
+    assert.ok(fill >= 0 && index > fill);
+    assert.equal(style.sources.pitch_markings.url, '/pitch_markings');
+    assert.equal(style.layers[index].source, 'pitch_markings');
+    assert.equal(style.layers[index]['source-layer'], 'pitch_markings');
+    assert.equal(style.layers[index].minzoom, 17);
+});

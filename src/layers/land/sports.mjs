@@ -176,6 +176,20 @@ export const sportsLayers = [
     },
 
 
+    {
+        id: 'sports-pitch-markings',
+        type: 'line',
+        source: 'pitch_markings',
+        'source-layer': 'pitch_markings',
+        minzoom: 17,
+        paint: {
+            'line-color': '#e5eadc',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 17, 0.5, 20, 1.2],
+            'line-opacity': 0.85
+        }
+    },
+
+
     /*
      * PLAYGROUNDS
      */

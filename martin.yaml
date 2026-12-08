@@ -87,6 +87,14 @@ postgres:
       table: ocean
       geometry_column: geom
       srid: 4326
+    pitch_markings:
+      schema: basemap
+      table: pitch_markings
+      geometry_column: geom
+      srid: 4326
+      properties:
+        area_id: int8
+        sport: text
     place_labels:
       schema: basemap
       table: place_labels

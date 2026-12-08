@@ -165,6 +165,20 @@ ON CONFLICT (area_id) DO NOTHING;
 Restart Martin to publish the `land` properties used by the 2D style and
 expose `running_track_lanes`. Check both sources at tile `18/148825/98352`.
 
+### Campus pitch markings
+
+Apply `database/schema/010-pitch-markings.sql` followed by
+`database/seeds/kavala-pitch-markings.sql` as the schema owner. The seed
+opts in seven individual courts and pitches. PostGIS fits schematic
+sport templates inside the OSM footprints. The specs persist across OSM
+refreshes, and a missing footprint produces no lines until it returns.
+The generated lines represent inferred markings. Update the local specs
+as campus data is verified.
+
+Rebuild the 2D style and restart Martin with the updated config. Check
+`/pitch_markings/18/148825/98352` and
+`/pitch_markings/18/148825/98353`. Markings draw from zoom 17.
+
 For the Maps API gateway, compile a 2D style with `MAPSTYLE_MARTIN_URL=''` to
 use root-relative Martin paths. The gateway rewrites these to
 `/api/v1/maps/...` and requires a token with the `maps` feature. Set
@@ -190,7 +204,7 @@ gateway mapping. The admin editor connects to PostgreSQL using
    `/places/16/37206/24588` and
    `/result.martin.allzoom.cog/16/37206/24588`. Request Places once with
    `Accept: application/x-protobuf` and once with
-   `Accept: application/vnd.maplibre-tile`. The catalog should list 22
+   `Accept: application/vnd.maplibre-tile`. The catalog should list 23
    PostGIS sources and the campus raster. Raw OSM and private Places views
    should be absent.
 4. For QGIS, forward a local port to `node002` PostgreSQL over the approved
