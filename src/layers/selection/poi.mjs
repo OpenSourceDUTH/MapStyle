@@ -38,10 +38,10 @@ export const poiSelectionLayers = [
             'symbol',
 
         source:
-            'poi_render',
+            'places',
 
         'source-layer':
-            'poi_render',
+            'places',
 
         minzoom:
             13,
@@ -98,10 +98,10 @@ export const poiSelectionLayers = [
             'circle',
 
         source:
-            'poi_render',
+            'places',
 
         'source-layer':
-            'poi_render',
+            'places',
 
         minzoom:
             13,

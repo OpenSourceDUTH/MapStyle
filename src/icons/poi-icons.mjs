@@ -8,6 +8,8 @@
  */
 
 
+import {poiCategories} from '../layers/poi/colors.mjs';
+
 export const fallbackPoiIcon = 'marker';
 
 
@@ -368,4 +370,9 @@ export function getPoiIcon(
         poiIconBySubtype[subtype]
         ?? fallbackPoiIcon
     );
+}
+
+export function getPoiMarkerImage({category, subtype}) {
+    const markerCategory = poiCategories.includes(category) ? category : 'other';
+    return `${markerCategory}-${getPoiIcon(subtype)}`;
 }

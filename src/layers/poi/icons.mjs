@@ -18,10 +18,10 @@ function createPoiIconLayer(
             'symbol',
 
         source:
-            'poi_render',
+            'places',
 
         'source-layer':
-            'poi_render',
+            'places',
 
         minzoom:
             band.minzoom,

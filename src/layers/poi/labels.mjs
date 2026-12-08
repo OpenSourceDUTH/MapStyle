@@ -68,10 +68,10 @@ function createLabelLayer({
             'symbol',
 
         source:
-            'poi_render',
+            'places',
 
         'source-layer':
-            'poi_render',
+            'places',
 
         minzoom,
 

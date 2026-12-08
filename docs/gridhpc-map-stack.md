@@ -126,6 +126,28 @@ MAPSTYLE_MARTIN_URL="$TUNNEL_MAP_ORIGIN" npm run build:style -- dist/map-style.j
 npm run build:sprites -- "$MAPSTYLE_DATA_DIR/sprites"
 ```
 
+For a loopback 2D test on `login01`, reuse the smoke-test data directory and
+Martin's read-only database login. Install `fonts-dejavu-core` if the DejaVu
+fonts are missing. The temporary config skips the campus COG.
+
+```sh
+export MAPSTYLE_DATA_DIR="$HOME/.local/share/mapstyle-smoke"
+export MARTIN_LISTEN_ADDRESS=127.0.0.1:3001
+export MAPSTYLE_MARTIN_URL=http://127.0.0.1:3001
+install -d "$MAPSTYLE_DATA_DIR/styles" "$MAPSTYLE_DATA_DIR/fonts"
+npm ci
+npm run build:style -- "$MAPSTYLE_DATA_DIR/styles/map-style.json" 2d
+npm run build:sprites -- "$MAPSTYLE_DATA_DIR/sprites"
+install -m 0644 /usr/share/fonts/truetype/dejavu/DejaVuSans{,-Bold}.ttf "$MAPSTYLE_DATA_DIR/fonts/"
+sed '/^cog:/,/^styles:/{ /^styles:/!d; }' martin.yaml > "$MAPSTYLE_DATA_DIR/martin.yaml"
+martin --config "$MAPSTYLE_DATA_DIR/martin.yaml"
+```
+
+From a second shell on `login01`, check `/style/map-style` for the
+`/places` source and `places` source-layer with `place_id` as the feature ID.
+Fetch `/sprite/sprites.json`, `/font/Noto%20Sans%20Regular/768-1023`, and
+`/places/16/37206/24588` from the same origin. The style uses standard MVT.
+
 For the Maps API gateway, compile a 2D style with `MAPSTYLE_MARTIN_URL=''` to
 use root-relative Martin paths. The gateway rewrites these to
 `/api/v1/maps/...` and requires a token with the `maps` feature. Set

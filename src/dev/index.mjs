@@ -28,7 +28,6 @@ import {
 import {
     INITIAL_REPRESENTATION,
     MARTIN,
-    MARTIN_RASTER_SOURCES,
     PHOTOREALISTIC_TILES_ERROR_TARGET,
     PHOTOREALISTIC_TILES_ORIGIN,
     PHOTOREALISTIC_TILES_URL
@@ -38,11 +37,11 @@ import { addRepresentationSelect } from './representation-control.mjs';
 
 import { createPhotorealisticInstaller } from './photorealistic-controller.mjs';
 
+const styleOptions = {martinUrl: MARTIN};
+
 const map = new maplibregl.Map({
     container: 'map',
-    style: createStyle(
-        INITIAL_REPRESENTATION
-    ),
+    style: createStyle(INITIAL_REPRESENTATION, styleOptions),
     center: [
         24.379906654357907,
         40.92930462754756
@@ -50,38 +49,7 @@ const map = new maplibregl.Map({
     zoom: 20,
     maxTileCacheZoomLevels: 8,
     cancelPendingTileRequestsWhileZooming: false,
-    refreshExpiredTiles: false,
-    transformRequest(
-        url,
-        resourceType
-    ) {
-                const isMartin =
-            url.startsWith(
-                MARTIN
-            );
-                const isMartinRaster =
-            MARTIN_RASTER_SOURCES.some(
-                path =>
-                    url.includes(path)
-            );
-                if (
-            isMartin &&
-            !isMartinRaster &&
-            resourceType === 'Tile' &&
-            import.meta.env.VITE_USE_MLT === 'true'
-        ) {
-            return {
-                url,
-                headers: {
-                    Accept:
-                        'application/vnd.maplibre-tile'
-                }
-            };
-        }
-        return {
-            url
-        };
-    }
+    refreshExpiredTiles: false
 });
 
 const photorealisticInstaller = createPhotorealisticInstaller({
@@ -175,7 +143,8 @@ window.setRepresentation = (
     const result =
         setRepresentation(
             map,
-            representation
+            representation,
+            styleOptions
         );
     installPhotorealisticTiles();
     console.log(

@@ -26,19 +26,17 @@ npm run dev
 The development server reads Vite environment variables at startup, so restart
 it after changing `.env.local`.
 
-For local development, keep the hosted Martin imagery/vector data behind the
-Vite proxy and point the 3D tiles URL at the local model server, for example:
+For local development, set the Martin origin and the model server URL
+independently:
 
 ```env
-VITE_MARTIN_URL=http://204.216.215.153:3000
-VITE_TILES_URL=http://127.0.0.1:8080
+VITE_MARTIN_URL=http://127.0.0.1:3001
 VITE_3D_TILES_URL=http://127.0.0.1:8080/tileset.json
 ```
 
-The app uses same-origin `/martin/...` requests for the hosted 2D/aerial data
-in dev, so MapLibre workers do not need CORS access from the browser. A local
-3D URL is left unchanged. Relative `/tiles/...` requests are served from
-the configured local directory or forwarded through the `/tiles` proxy.
+The demo requests 2D and aerial data from the configured Martin origin.
+Use an origin the browser can reach, with CORS enabled when it is on a
+different origin from the demo.
 
 Then select the representation from the browser console:
 

@@ -46,7 +46,8 @@ export function getActiveRepresentation() {
  */
 export function setRepresentation(
     map,
-    representationId
+    representationId,
+    styleOptions
 ) {
     const representation =
         getRepresentation(
@@ -57,7 +58,7 @@ export function setRepresentation(
      * nothing to rebuild.
      *
      * This is particularly important during initial map load:
-     * dev.mjs creates the map with createStyle() and then
+     * The demo creates the map with createStyle() and then
      * registers the initial representation here.
      */
     if (
@@ -90,7 +91,8 @@ export function setRepresentation(
      */
     map.setStyle(
         createStyle(
-            representation.id
+            representation.id,
+            styleOptions
         )
     );
     activeRepresentation =
