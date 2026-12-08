@@ -19,7 +19,9 @@
   "type": "module",
   "dependencies": {
     "@mapbox/maki": "^8.2.0",
-    "maplibre-gl": "^6.10.0"
+    "3d-tiles-renderer": "0.5.3",
+    "maplibre-gl": "^6.10.0",
+    "three": "0.186.1"
   },
   "devDependencies": {
     "sharp": "^0.35.4",
